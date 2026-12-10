@@ -1,15 +1,10 @@
-import numpy as np
+import math
 
 def cosine_similarity(a: list, b: list) -> float:
-    a = np.asarray(a, dtype=np.float64)
-    b = np.asarray(b, dtype=np.float64)
+    norm_a = math.sqrt(math.sumprod(a, a))
+    norm_b = math.sqrt(math.sumprod(b, b))
 
-    if a.shape != b.shape:
+    if norm_a == 0.0 or norm_b == 0.0:
         return 0.0
 
-    denominator = np.linalg.norm(a) * np.linalg.norm(b)
-
-    if denominator == 0.0:
-        return 0.0
-
-    return float(np.dot(a, b) / denominator)
+    return float(math.sumprod(a, b) / (norm_a * norm_b))
