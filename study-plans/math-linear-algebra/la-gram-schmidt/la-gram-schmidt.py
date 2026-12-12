@@ -1,5 +1,4 @@
 import numpy as np
-import math
 
 def gram_schmidt(vectors: list) -> np.ndarray:
     Q = []
@@ -8,7 +7,7 @@ def gram_schmidt(vectors: list) -> np.ndarray:
         r = np.array(v, dtype=np.float64)
 
         for q in Q:
-            alpha = math.sumprod(r, q)
+            alpha = np.dot(r, q)
             r -= alpha * q
 
         r /= np.linalg.norm(r)
